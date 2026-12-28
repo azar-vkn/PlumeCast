@@ -58,7 +58,8 @@ export function homePanel(stacks) {
     ${own.length ? `<h3>My chimneys</h3><ul class="pc-list">${own.map(row).join('')}</ul>` : ''}
     <h3>Examples</h3>
     <ul class="pc-list">${examples.map(row).join('')}</ul>
-    <p class="pc-note">Examples sit in real industrial areas but use made-up chimney sizes and emissions.</p>`;
+    <p class="pc-note">Examples sit in real industrial areas but use made-up chimney sizes and emissions.</p>
+    <p class="pc-note pc-built"><a href="https://esriel.com" target="_blank" rel="noopener">Built by Esriel</a></p>`;
 }
 
 export function loadingPanel(stack, error) {
@@ -345,4 +346,5 @@ export const HOW_IT_WORKS = `
     <li>Near hills it usually reads too high, because it assumes smoke hits raised ground instead of flowing around it.</li>
     <li>The model passes hand-calculated Gaussian plume cases. It has not yet been compared with AERMOD or with CPCB station readings.</li>
     <li>The moving smoke is sped up 150 times. When you are zoomed out, heights are stretched so you can see them.</li>
-  </ul>`;
+  </ul>
+  <p class="pc-note">Made by Team Esriel (Azar &amp; Selvin) · <a class="pc-link" href="https://esriel.com" target="_blank" rel="noopener">esriel.com</a></p>`;

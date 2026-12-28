@@ -38,3 +38,8 @@ npm run build    # production files in dist/
 Built on [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view) by Bilawal Sidhu,
 by way of AgriEye. Code is under the [MIT License](LICENSE). Weather, map and boundary data
 keep their own licences, listed in [docs/PLUMECAST.md](docs/PLUMECAST.md#data).
+
+## Team
+
+Built by **Esriel** (https://esriel.com) — Azar & Selvin.
+Contact: contact@esriel.com
