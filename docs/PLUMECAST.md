@@ -14,7 +14,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:4173/>. No API keys are needed. Add `?chimney=example-manali-heater` to open a chimney directly.
+Open <http://localhost:4173/> for the landing page or <http://localhost:4173/map.html> for the map. No API keys are needed. Add `?chimney=example-manali-heater` to open a chimney directly.
 
 ## What each tab answers
 
@@ -80,7 +80,8 @@ If it fails, everything else still works and the app says so.
 ## Code
 
 ```
-index.html                  the page
+index.html                  the landing page (script: src/plumecast/landing.js)
+map.html                    the map
 src/plumecast/app.js        state, events, loading
 src/plumecast/model/        the physics and the answers, no browser code
 src/plumecast/data/         weather, terrain, places, saved chimneys

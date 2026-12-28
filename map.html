@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>PlumeCast: where chimney smoke will land in Tamil Nadu</title>
+  <meta name="description" content="Enter a chimney's details and see where its smoke will come down over the next two days, the best hours for smoky work, and who needs a warning." />
+  <meta name="author" content="Esriel" />
+  <link rel="icon" type="image/svg+xml" href="/plumecast/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/plumecast/styles/plumecast.css" />
+</head>
+<body class="pc" data-view="home">
+  <header class="pc-top">
+    <a class="pc-brand" href="/" aria-label="PlumeCast home"><img src="/plumecast/logo.svg" alt="" width="34" height="34" /><span>PlumeCast</span></a>
+    <div class="pc-crumb">
+      <button type="button" id="pc-back" class="pc-secondary" data-action="home" data-icon="back" hidden><span>All chimneys</span></button>
+      <span id="pc-title">Tamil Nadu</span>
+    </div>
+    <form id="pc-search" role="search">
+      <label for="pc-search-input" class="pc-sr">Find a place in Tamil Nadu</label>
+      <input id="pc-search-input" type="search" placeholder="Find a place in Tamil Nadu" autocomplete="off" />
+      <button type="submit" aria-label="Search" data-icon="search"></button>
+    </form>
+    <button type="button" class="pc-secondary" data-action="how">How it works</button>
+  </header>
+
+  <main class="pc-main">
+    <div class="pc-side">
+      <nav id="pc-tabs" role="tablist" aria-label="Questions PlumeCast answers" hidden></nav>
+      <section id="pc-panel" role="tabpanel" aria-label="Results" tabindex="-1"></section>
+    </div>
+
+    <div class="pc-stage">
+      <div class="pc-map-area">
+        <div id="pc-map"></div>
+        <canvas id="pc-wind" aria-hidden="true"></canvas>
+        <canvas id="pc-smoke" aria-hidden="true"></canvas>
+        <div id="pc-markers"></div>
+
+        <div class="pc-controls" role="group" aria-label="Map controls">
+          <div class="pc-segment">
+            <button type="button" data-action="basemap" data-id="map" aria-pressed="true">Map</button>
+            <button type="button" data-action="basemap" data-id="satellite" aria-pressed="false">Satellite</button>
+          </div>
+          <div class="pc-zoom">
+            <button type="button" data-action="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" data-action="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" data-action="tilt" aria-pressed="true" aria-label="Tilted 3D view" data-icon="tilt"><span>3D</span></button>
+          </div>
+          <div class="pc-toggles">
+            <label><input type="checkbox" id="pc-show-wind" checked /> Wind</label>
+            <label><input type="checkbox" id="pc-show-smoke" checked /> Smoke</label>
+          </div>
+          <button type="button" class="pc-secondary pc-recentre" data-action="show-chimney">Show chimney</button>
+        </div>
+
+        <aside id="pc-legend" aria-label="Colour key" hidden></aside>
+        <div id="pc-credits"></div>
+      </div>
+      <section id="pc-time" aria-label="Two-day forecast" hidden></section>
+    </div>
+  </main>
+
+  <dialog id="pc-how" aria-label="How PlumeCast works">
+    <button type="button" class="pc-secondary pc-dialog-close" data-action="close-how" aria-label="Close" data-icon="close"></button>
+    <div id="pc-how-body"></div>
+  </dialog>
+  <div id="pc-toast" role="status" aria-live="polite"></div>
+  <div id="pc-loading"><img src="/plumecast/logo.svg" alt="" width="64" height="64" /><p id="pc-loading-text" role="status">Opening the map…</p></div>
+
+  <script type="module" src="/src/plumecast/main.js"></script>
+</body>
+</html>

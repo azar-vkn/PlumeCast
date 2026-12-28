@@ -9,7 +9,7 @@ is tall enough.
 
 ```bash
 npm install
-npm run dev   # PlumeCast at http://localhost:4173/
+npm run dev   # opens at http://localhost:4173/ (the map is at /map.html)
 ```
 
 No API keys needed. Method, data sources and limits: **[docs/PLUMECAST.md](docs/PLUMECAST.md)**.

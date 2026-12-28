@@ -7,71 +7,85 @@
   <title>PlumeCast: where chimney smoke will land in Tamil Nadu</title>
   <meta name="description" content="Enter a chimney's details and see where its smoke will come down over the next two days, the best hours for smoky work, and who needs a warning." />
   <meta name="author" content="Esriel" />
+  <script>
+    // Links to one chimney go straight to the map.
+    if (new URLSearchParams(location.search).has('chimney')) location.replace('/map.html' + location.search);
+  </script>
   <link rel="icon" type="image/svg+xml" href="/plumecast/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/plumecast/styles/plumecast.css" />
+  <link rel="stylesheet" href="/src/plumecast/styles/landing.css" />
 </head>
-<body class="pc" data-view="home">
-  <header class="pc-top">
+<body class="pc pl">
+  <header class="pl-top pl-wrap">
     <a class="pc-brand" href="/" aria-label="PlumeCast home"><img src="/plumecast/logo.svg" alt="" width="34" height="34" /><span>PlumeCast</span></a>
-    <div class="pc-crumb">
-      <button type="button" id="pc-back" class="pc-secondary" data-action="home" data-icon="back" hidden><span>All chimneys</span></button>
-      <span id="pc-title">Tamil Nadu</span>
-    </div>
-    <form id="pc-search" role="search">
-      <label for="pc-search-input" class="pc-sr">Find a place in Tamil Nadu</label>
-      <input id="pc-search-input" type="search" placeholder="Find a place in Tamil Nadu" autocomplete="off" />
-      <button type="submit" aria-label="Search" data-icon="search"></button>
-    </form>
-    <button type="button" class="pc-secondary" data-action="how">How it works</button>
+    <a class="pc-secondary" href="/map.html">Open the map</a>
   </header>
 
-  <main class="pc-main">
-    <div class="pc-side">
-      <nav id="pc-tabs" role="tablist" aria-label="Questions PlumeCast answers" hidden></nav>
-      <section id="pc-panel" role="tabpanel" aria-label="Results" tabindex="-1"></section>
-    </div>
-
-    <div class="pc-stage">
-      <div class="pc-map-area">
-        <div id="pc-map"></div>
-        <canvas id="pc-wind" aria-hidden="true"></canvas>
-        <canvas id="pc-smoke" aria-hidden="true"></canvas>
-        <div id="pc-markers"></div>
-
-        <div class="pc-controls" role="group" aria-label="Map controls">
-          <div class="pc-segment">
-            <button type="button" data-action="basemap" data-id="map" aria-pressed="true">Map</button>
-            <button type="button" data-action="basemap" data-id="satellite" aria-pressed="false">Satellite</button>
+  <main>
+    <section>
+      <div class="pl-wrap pl-intro">
+        <h1>See where chimney smoke will land</h1>
+        <div>
+          <p>PlumeCast uses the hourly weather forecast to show where a factory's smoke will come down in Tamil Nadu over the next two days.</p>
+          <div class="pl-actions">
+            <a class="pc-primary" href="/map.html">Open the map</a>
+            <a class="pc-secondary" href="/map.html?chimney=example-manali-heater">See an example</a>
           </div>
-          <div class="pc-zoom">
-            <button type="button" data-action="zoom-in" aria-label="Zoom in">+</button>
-            <button type="button" data-action="zoom-out" aria-label="Zoom out">−</button>
-            <button type="button" data-action="tilt" aria-pressed="true" aria-label="Tilted 3D view" data-icon="tilt"><span>3D</span></button>
-          </div>
-          <div class="pc-toggles">
-            <label><input type="checkbox" id="pc-show-wind" checked /> Wind</label>
-            <label><input type="checkbox" id="pc-show-smoke" checked /> Smoke</label>
-          </div>
-          <button type="button" class="pc-secondary pc-recentre" data-action="show-chimney">Show chimney</button>
         </div>
-
-        <aside id="pc-legend" aria-label="Colour key" hidden></aside>
-        <div id="pc-credits"></div>
       </div>
-      <section id="pc-time" aria-label="Two-day forecast" hidden></section>
-    </div>
+
+      <figure class="pl-demo">
+        <canvas id="pl-plume" role="img" aria-label="Side view of smoke leaving a chimney, drifting over homes, a school and a hospital, and reaching the ground"></canvas>
+        <figcaption class="pl-wrap pl-control">
+          <label for="pl-height">Change the chimney height <strong id="pl-height-value">30 m</strong></label>
+          <input id="pl-height" type="range" min="15" max="100" step="5" value="30" />
+          <p id="pl-result" aria-live="polite"></p>
+          <small>Made-up small boiler in a light breeze. Darker colours mean more smoke at the ground. The national limit for SO₂ is 80 µg/m³ over 24 hours.</small>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="pl-wrap pl-section">
+      <h2>What it can tell you</h2>
+      <dl class="pl-answers">
+        <div><dt>Where will the smoke go?</dt><dd>The smoke path for every hour, the worst spot on the ground, and how it compares with the national limit.</dd></div>
+        <div><dt>When should we do smoky work?</dt><dd>The best three hours in the next 24, and the hours to avoid.</dd></div>
+        <div><dt>Who needs a warning?</dt><dd>Schools, hospitals and housing areas that may get heavy smoke, with the time it may reach them.</dd></div>
+        <div><dt>Is the chimney tall enough?</dt><dd>Your height beside the CPCB guideline, and what a taller chimney would change.</dd></div>
+        <div><dt>Which chimney caused bad air?</dt><dd>Pick the place and the hour. PlumeCast ranks the listed chimneys by how likely each one is.</dd></div>
+      </dl>
+    </section>
+
+    <section class="pl-steps">
+      <div class="pl-wrap pl-split">
+        <div>
+          <h2>How to use it</h2>
+          <ol>
+            <li><strong>Add your chimney.</strong> Mark it on the map, then enter its size, smoke temperature and emissions. You do this once.</li>
+            <li><strong>Look at the map.</strong> Orange areas show where smoke reaches the ground.</li>
+            <li><strong>Move through the hours.</strong> Press Play, or pick an hour on the strip below the map. Red hours are the ones to avoid.</li>
+          </ol>
+          <p class="pc-note">Your chimneys are saved in your own browser. No account is needed.</p>
+        </div>
+        <a href="/map.html?chimney=example-manali-heater"><img src="/plumecast/map-preview.jpg" width="1280" height="800" loading="lazy" alt="The PlumeCast map with smoke from an example chimney near Manali drifting south-west" /></a>
+      </div>
+    </section>
+
+    <section class="pl-wrap pl-section pl-limits">
+      <h2>Before you rely on it</h2>
+      <p>PlumeCast is a screening tool, not a replacement for an environmental clearance study. It has not yet been compared with EPA AERMOD or with CPCB station readings. The example chimneys use made-up sizes and emissions.</p>
+      <a class="pc-primary" href="/map.html">Open the map</a>
+    </section>
   </main>
 
-  <dialog id="pc-how" aria-label="How PlumeCast works">
-    <button type="button" class="pc-secondary pc-dialog-close" data-action="close-how" aria-label="Close" data-icon="close"></button>
-    <div id="pc-how-body"></div>
-  </dialog>
-  <div id="pc-toast" role="status" aria-live="polite"></div>
-  <div id="pc-loading"><img src="/plumecast/logo.svg" alt="" width="64" height="64" /><p id="pc-loading-text" role="status">Opening the map…</p></div>
+  <footer class="pl-wrap pl-foot">
+    <p>Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Maps and places © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+    <p><a href="https://esriel.com" target="_blank" rel="noopener">Built by Esriel</a></p>
+  </footer>
 
-  <script type="module" src="/src/plumecast/main.js"></script>
+  <script type="module" src="/src/plumecast/landing.js"></script>
 </body>
 </html>

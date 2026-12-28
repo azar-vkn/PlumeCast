@@ -8,7 +8,7 @@ import { currentIstHour, fetchWeather, fetchWindGrid } from './data/weather.js';
 import { blendWind, createMotion } from './map/motion.js';
 import { createMarkers } from './map/markers.js';
 import { createMap, TN_BBOX } from './map/scene.js';
-import { createZones, ZONES, zoneFor } from './map/zones.js';
+import { createZones } from './map/zones.js';
 import { downwashBuildings } from './model/downwash.js';
 import { avoidWindows, bestWindow, placeWarnings, solveHours, standardCheck } from './model/forecast.js';
 import { distanceM, fromPlumeAxes, toLocal, toLonLat } from './model/geo.js';
@@ -16,6 +16,7 @@ import { rankSources, SEARCH_RADIUS_M } from './model/sourceFinder.js';
 import { sensitivityCurve, stabilityStudy, STUDIES } from './model/sensitivity.js';
 import { heightCheck } from './model/stackHeight.js';
 import { cpcbStackHeight, POLLUTANT_ORDER, POLLUTANTS } from './model/standards.js';
+import { ZONES, zoneFor } from './model/zones.js';
 import { lineChart, pointTable } from './ui/chart.js';
 import { escapeHtml as e, formatDistance, formatLevel, formatShare, icon } from './ui/format.js';
 import {
