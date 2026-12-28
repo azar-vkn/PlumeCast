@@ -12,6 +12,8 @@ npm install
 npm run dev   # opens at http://localhost:4173/ (the map is at /map.html)
 ```
 
+On Windows you can double-click `start.bat` instead. In bash, run `./start.sh`.
+
 No API keys needed. Method, data sources and limits: **[docs/PLUMECAST.md](docs/PLUMECAST.md)**.
 
 ## What it answers

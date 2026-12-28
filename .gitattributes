@@ -1,4 +1,5 @@
 # LF on every platform.
 * text=auto eol=lf
+*.bat text eol=crlf
 *.png binary
 *.jpg binary
