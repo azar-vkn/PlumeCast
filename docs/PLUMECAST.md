@@ -14,13 +14,7 @@ npm install
 npm run dev
 ```
 
-| Page | Address |
-| --- | --- |
-| PlumeCast | <http://localhost:4173/> |
-| AgriEye | <http://localhost:4173/agrieye.html> |
-| Original God's Eye View console | <http://localhost:4173/gev.html> |
-
-No API keys are needed. Add `?chimney=example-manali-heater` to open a chimney directly.
+Open <http://localhost:4173/>. No API keys are needed. Add `?chimney=example-manali-heater` to open a chimney directly.
 
 ## What each tab answers
 
@@ -78,6 +72,8 @@ The places snapshot is in `public/plumecast/places/`. Refresh it with:
 node scripts/build-plumecast-places.mjs
 ```
 
+The state outlines are in `public/plumecast/geo/india-states.json`, simplified from datameet.
+
 The building lookup needs the local server (`npm run dev` or `npm run preview`).
 If it fails, everything else still works and the app says so.
 
@@ -90,11 +86,14 @@ src/plumecast/model/        the physics and the answers, no browser code
 src/plumecast/data/         weather, terrain, places, saved chimneys
 src/plumecast/map/          Cesium scene, ground zones, wind and smoke, markers
 src/plumecast/ui/           panels, timeline, charts, wording
+src/app/, src/maps/         start-up, map viewer and base-map switching
+server/                     local proxy for OpenStreetMap building lookups
 ```
 
-From AgriEye and God's Eye View it reuses the application lifecycle, map viewer,
-base-map switching, idle rendering, boundaries, credits, place search and the
-Overpass proxy. The wind and smoke animation is new.
+PlumeCast started from AgriEye, which was built on Bilawal Sidhu's open-source
+[God's Eye View](https://github.com/bilawalsidhu/gods-eye-view). It still uses their
+application lifecycle, map viewer, base-map switching, idle rendering, place search
+and Overpass proxy. The rest of both projects was removed and remains in the Git history.
 
 Chimneys you add are saved in your own browser (`localStorage`) and are never uploaded.
 Their coordinates are sent to Open-Meteo, the terrain tiles and Overpass to fetch data

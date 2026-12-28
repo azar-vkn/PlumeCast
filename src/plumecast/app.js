@@ -1,5 +1,5 @@
 import { createApplication } from '../app/application.js';
-import { createBoundaryService, geometryContains } from '../agriculture/data/geography/boundaries.js';
+import { createBoundaryService, geometryContains } from './data/boundaries.js';
 import { createPhotonGeocoder } from '../keylessGeocoder.js';
 import { createStackStore, validateStack } from './data/stacks.js';
 import { fetchBuildings, fetchPlaces } from './data/surroundings.js';
@@ -36,7 +36,7 @@ const $ = (id) => document.getElementById(id);
 const FORECAST_HOURS = 48;
 const TN_BIAS = `${TN_BBOX[1]},${TN_BBOX[0]}|${TN_BBOX[3]},${TN_BBOX[2]}`;
 
-/** Compose PlumeCast on AgriEye's application lifecycle. */
+/** Compose PlumeCast on the shared application lifecycle. */
 export function createPlumeCastApplication() {
   const status = $('pc-loading-text');
   return createApplication({

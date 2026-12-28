@@ -1,7 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MapSourceController } from './controller.js';
-import { createDefaultMapSources } from './defaultSources.js';
+
+/** Sources shaped like a real app's: a 3D default, satellite with fallbacks, a plain map, and one that needs a key. */
+function createTestSources({ googleTileset }) {
+  return {
+    defaultId: 'photoreal',
+    unknownId: 'photoreal',
+    recoveryId: 'photoreal',
+    state: {},
+    sources: [
+      { descriptor: { id: 'photoreal', label: 'Google 3D', kind: 'photoreal' }, tileset: googleTileset },
+      {
+        descriptor: { id: 'esri-imagery', label: 'Esri Satellite', kind: 'imagery' },
+        imagery: async () => null,
+        credit: 'Esri',
+        constructionFallback: { id: 'osm', message: 'Esri Satellite is unavailable; using OSM' },
+        tileFailureFallback: { id: 'osm', threshold: 2, message: 'Esri Satellite tile requests failed; using OSM' },
+      },
+      { descriptor: { id: 'osm', label: 'OSM', kind: 'imagery' }, imagery: async () => null },
+      {
+        descriptor: { id: 'bing-aerial', label: 'Bing', kind: 'ion' },
+        available: false,
+        unavailableReason: 'Set CESIUM_ION_TOKEN to use this map',
+        imagery: async () => null,
+      },
+    ],
+  };
+}
 
 function event() {
   const listeners = new Set();
@@ -72,7 +98,7 @@ const settle = async () => {
 const descriptor = (id) => ({ id, label: id, kind: 'imagery' });
 function publicFixture() {
   const tileset = { show: true };
-  const registry = createDefaultMapSources({ googleTileset: tileset });
+  const registry = createTestSources({ googleTileset: tileset });
   const providers = new Map();
   for (const source of registry.sources) {
     if (!source.imagery) continue;

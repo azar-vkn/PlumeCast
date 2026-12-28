@@ -25,38 +25,14 @@ SOFTWARE.
 NOTE ON THIRD-PARTY DATA AND ASSETS — THE MIT LICENSE ABOVE COVERS THE SOURCE
 CODE ONLY.
 
-The datasets bundled under src/data/local_data/, and all data fetched from
+The datasets bundled under public/plumecast/, and all data fetched from
 third-party providers at runtime, are owned by their respective sources and
-are NOT licensed under MIT. They are included/visualized for convenience and
-remain subject to their own licenses and terms. Notably:
+are NOT licensed under MIT. They remain subject to their own licenses:
 
-  - TeleGeography Submarine Cable Map (src/data/local_data/
-    telegeography_submarine_cables/): CC BY-NC-SA 3.0 — NonCommercial +
-    ShareAlike. NOT for commercial use. If you use this project commercially,
-    remove these files or obtain a commercial license from TeleGeography.
-  - Datacenters and Dams (OpenStreetMap / Open Infrastructure Map extracts):
-    Open Database License (ODbL) 1.0 — attribution + share-alike on the data.
-  - NASA FIRMS active-fire snapshot: CC0 / U.S. public domain (citation
-    requested).
-  - Bhote Koshi event imagery and derived river centerline
-    (public/events/bhote-koshi-2026/ and the coordinate dataset in
-    src/data/bhoteKoshiFloodPath.js): Vantor / GeoPera, CC BY-NC 4.0.
-    NOT for commercial use without separate permission. Source-linked witness
-    posts retain their owners' terms; no witness clips are bundled. See the
-    folder README for attribution and modification notices. The derived
-    coordinates remain third-party data even though they are embedded in a
-    JavaScript source file; the MIT grant does not cover that dataset.
+  - Places (public/plumecast/places/): OpenStreetMap contributors, Open
+    Database License (ODbL) 1.0. Attribution and share-alike on the data.
+  - State outlines (public/plumecast/geo/): datameet/maps, CC BY 2.5 India.
 
-Live sources (Google Maps, OpenSky, adsb.lol, AISStream, CelesTrak, USGS,
-OSM Overpass, City of Austin, GBFS) are fetched at runtime under each
-provider's terms; some (e.g. Google Maps, OpenSky) restrict commercial use
-and require you to supply your own credentials.
-
-In short: the MIT grant does not extend to any third-party data. See
-DATA_SOURCES.md for the full per-source license + attribution summary, and
-remove any dataset whose terms don't fit your use.
-
-The 3D models under public/models/ are also third-party works and are NOT
-licensed under MIT. They remain under their individual licenses. See
-public/models/README.md for the author, source, license, modification notice,
-and attribution covering each model file.
+Live sources (Open-Meteo, OpenStreetMap, Esri World Imagery, Terrain Tiles on
+AWS, Photon) are used under each provider's terms. Open-Meteo's free service
+is for non-commercial use. See docs/PLUMECAST.md for the full list.

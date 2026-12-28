@@ -1,6 +1,6 @@
 import * as Cesium from 'cesium';
 
-// Attribution and service rights are documented in DATA_SOURCES.md.
+// Attribution and service rights are documented in docs/PLUMECAST.md.
 export const ESRI_ATTRIBUTION_HTML =
   '<a href="https://www.esri.com" target="_blank" rel="noopener">Powered by Esri</a>';
 
@@ -20,10 +20,4 @@ export function createEsriImagery() {
       enablePickFeatures: false,
     },
   );
-}
-
-export function createIonImagery(style, accessToken) {
-  accessToken = String(accessToken || '').trim();
-  if (!accessToken) throw new Error('Ion imagery requires an explicit token');
-  return Cesium.IonImageryProvider.fromAssetId(style, { accessToken });
 }

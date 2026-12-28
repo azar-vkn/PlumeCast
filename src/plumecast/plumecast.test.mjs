@@ -17,7 +17,7 @@ import { decodeTerrarium } from './data/terrain.js';
 import { parseBuildings, parsePlaces, placeTiles } from './data/surroundings.js';
 import { EXAMPLE_STACKS } from './data/examples.js';
 import { validateStack } from './data/stacks.js';
-import { geometryContains } from '../agriculture/data/geography/boundaries.js';
+import { geometryContains } from './data/boundaries.js';
 
 const near = (actual, expected, tolerance, message) =>
   assert.ok(Math.abs(actual - expected) <= tolerance, `${message || ''} expected ${expected} ± ${tolerance}, got ${actual}`);
@@ -281,7 +281,7 @@ test('OpenStreetMap elements become places and buildings', () => {
 });
 
 test('every example chimney is valid and stands inside Tamil Nadu', () => {
-  const states = JSON.parse(readFileSync(new URL('../../public/agrieye/geo/india-states.json', import.meta.url), 'utf8'));
+  const states = JSON.parse(readFileSync(new URL('../../public/plumecast/geo/india-states.json', import.meta.url), 'utf8'));
   const tamilNadu = states.features.find((f) => f.properties.id === 'tamil-nadu');
   for (const example of EXAMPLE_STACKS) {
     assert.deepEqual(validateStack(example), {}, example.name);

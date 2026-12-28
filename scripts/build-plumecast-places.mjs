@@ -7,7 +7,7 @@
 // Data © OpenStreetMap contributors, ODbL.
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { geometryContains } from '../src/agriculture/data/geography/boundaries.js';
+import { geometryContains } from '../src/plumecast/data/boundaries.js';
 import { parsePlaces } from '../src/plumecast/data/surroundings.js';
 import { OVERPASS_UPSTREAMS, OVERPASS_USER_AGENT } from '../server/providers/overpass/constants.js';
 
@@ -41,7 +41,7 @@ async function download() {
   throw last;
 }
 
-const states = JSON.parse(await readFile(new URL('public/agrieye/geo/india-states.json', root), 'utf8'));
+const states = JSON.parse(await readFile(new URL('public/plumecast/geo/india-states.json', root), 'utf8'));
 const { geometry } = states.features.find((f) => f.properties.id === 'tamil-nadu');
 // Keep a margin outside the border: smoke does not stop at the state line.
 const near = ({ lon, lat }) =>

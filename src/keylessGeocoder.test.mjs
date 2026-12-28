@@ -1,25 +1,20 @@
 // KEYLESS GEOCODER — the Photon adapter that keeps place search working
 // without a Google key.
 //
-// The whole value of this module is that its output is INDISTINGUISHABLE to
-// everything downstream: `geocodeNavigationMode` and the framing code must keep
-// making the same decisions they make on a Google result. So these tests check
-// the translation, not the network — three things that go wrong silently:
+// These tests check the translation, not the network: three things that go
+// wrong silently:
 //
 //   1. Photon's `extent` is [west, north, east, south]. Read as [w,s,e,n] it
 //      yields an inverted-but-plausible box, and the camera frames nonsense.
 //   2. Photon calls a national park `type: 'other'`. Dropped, a park geocodes
 //      as a precise place and the camera lands on a random patch of grass —
-//      the exact bug geocodeNavigationMode's area types exist to prevent.
+//      the bug the area types exist to prevent.
 //   3. A miss must be `null`, never a throw: both callers read null as
 //      "not found" and a throw would surface as a broken search box.
 //
 // Run with: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import {
   geocodeKeyless,
   geocodeKeylessWithOutcome,
@@ -31,9 +26,6 @@ import {
   photonSearchUrl,
   selectPhotonFeature,
 } from './keylessGeocoder.js';
-import { geocodeNavigationMode } from './locations.js';
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Photon's real answer for "Hanoi", trimmed to the fields we consume. */
 const HANOI = {
@@ -56,7 +48,6 @@ test('a city normalizes into the shape the Google path produces', () => {
   assert.equal(result.lng, 105.854041);
   assert.equal(result.label, 'Hà Nội, Việt Nam');
   assert.deepEqual(result.types, ['locality']);
-  assert.equal(geocodeNavigationMode(result.types), 'city-overview');
 });
 
 test('the extent is read as [west, north, east, south], not as [w,s,e,n]', () => {
@@ -104,7 +95,6 @@ test('area features keep an area type so the camera frames them, not a rooftop',
       types.includes(expectedType),
       `${properties.osm_key}=${properties.osm_value} must carry ${expectedType}, got ${JSON.stringify(types)}`,
     );
-    assert.equal(geocodeNavigationMode(types), expectedMode);
   }
 });
 
@@ -114,12 +104,11 @@ test('a tag rule wins over the coarse class — a town square is not a city', ()
   // it were a whole city.
   const square = { type: 'locality', osm_key: 'place', osm_value: 'square' };
   assert.deepEqual(photonResultTypes(square), []);
-  assert.equal(geocodeNavigationMode(photonResultTypes(square)), 'precise-place');
 });
 
 test('an ordinary building stays a precise place', () => {
   const types = photonResultTypes({ type: 'house', osm_key: 'building', osm_value: 'yes' });
-  assert.equal(geocodeNavigationMode(types), 'precise-place');
+  assert.deepEqual(types.filter((type) => /locality|country|administrative|park|natural/.test(type)), []);
 });
 
 test('the label names the place, then only containers it does not already name', () => {
@@ -295,40 +284,6 @@ test('accents and punctuation do not change what a name compares as', () => {
   assert.equal(normalizeToponym(undefined), '');
 });
 
-// ── The seam inventory ───────────────────────────────────────────────────────
-//
-// A fallback is only worth having where the app actually geocodes, and the app
-// geocodes in more than one place: the LOCATION search box, the Radio layer's
-// "near <place>" lookup, and the annotation resolver. Fixing one and leaving
-// the others is the failure this pins — the first version of this work fixed
-// the search box alone, so a keyless install still threw on "play radio near
-// Hanoi" while the search box beside it worked.
-//
-// It reads the source rather than the behaviour on purpose. The defect is not
-// that a particular function is wrong; it is that a NEW call site can be added
-// without one, and no behavioural test of the existing three would notice.
-
-test('forward geocoding is composed once and consumers do not call a source directly', () => {
-  for (const file of ['locations.js', 'annotations/annotationResolver.js', 'voice/gevActions.js']) {
-    const source = readGeocodingConsumer(file);
-    assert.match(source, /placeSearch\.geocode\(/);
-    assert.doesNotMatch(source, /geocodeKeyless|geocode\/json\?address/);
-  }
-  const standalone = fs.readFileSync(path.join(ROOT, 'src/standalone/placeSearch.js'), 'utf8');
-  assert.match(standalone, /createDefaultPlaceSearch as createStandalonePlaceSearch/);
-  const setup = fs.readFileSync(path.join(ROOT, 'src/search/defaults.js'), 'utf8');
-  assert.match(setup, /createGoogleGeocoder/);
-  assert.match(setup, /createPhotonGeocoder/);
-});
-
-test('a missing key is never a thrown error on the client', () => {
-  // It was one, in the Radio layer: a keyless install surfaced "play radio near
-  // Hanoi" as a failed voice turn rather than as a station it could not place.
-  for (const file of ['locations.js', 'annotations/annotationResolver.js', 'voice/gevActions.js']) {
-    const body = readGeocodingConsumer(file);
-    assert.doesNotMatch(body, /throw new Error\([^)]*No Google Maps API key/, `${file} throws on a missing key`);
-  }
-});
 
 // ── The shape the three call sites share ─────────────────────────────────────
 
@@ -446,9 +401,3 @@ test('a biased pass that never answered leaves the whole lookup unanswered', asy
   assert.deepEqual(outcome, { place: null, answered: false });
   assert.equal(urls.length, 2);
 });
-
-function readGeocodingConsumer(file) {
-  const files = file === 'annotations/annotationResolver.js'
-    ? [file, 'annotations/resolver.js'] : [file];
-  return files.map((name) => fs.readFileSync(path.join(ROOT, 'src', name), 'utf8')).join('\n');
-}

@@ -9,8 +9,8 @@ import {
   releaseContinuousRender,
   uninstallRenderGovernor,
 } from '../../renderGovernor.js';
-import { registerDataCredits } from '../../data/dataCredits.js';
 import { toLonLat } from '../model/geo.js';
+import { registerDataCredits } from './credits.js';
 
 // The light map: Tamil Nadu in focus, everything else faded back. Reuses the
 // viewer factory, map-source controller and idle render governor.

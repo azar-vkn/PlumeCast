@@ -1,4 +1,4 @@
-import { cached, fetchJson } from '../../agriculture/data/http.js';
+import { cached, fetchJson } from './http.js';
 import { travelVector } from '../model/geo.js';
 
 // Hourly weather from Open-Meteo (free, keyless, CC BY 4.0). Two past days feed
