@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-- AgriEye: <http://localhost:4173/>
+- AgriEye: <http://localhost:4173/agrieye.html> (PlumeCast is now at `/`)
 - Original God's Eye View console: <http://localhost:4173/gev.html>
 
 No API keys are needed. Useful URL parameters:

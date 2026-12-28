@@ -3,86 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgriEye — Spatial Intelligence for Indian Agriculture</title>
-  <meta name="description" content="See the farm. Understand the risk. Act earlier. A spatial intelligence globe for Indian agriculture built on open weather, satellite and geographic data." />
-  <link rel="icon" type="image/svg+xml" href="/agrieye/logo.svg" />
+  <meta name="color-scheme" content="light" />
+  <title>PlumeCast: where chimney smoke will land in Tamil Nadu</title>
+  <meta name="description" content="Enter a chimney's details and see where its smoke will come down over the next two days, the best hours for smoky work, and who needs a warning." />
+  <link rel="icon" type="image/svg+xml" href="/plumecast/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/src/agriculture/styles/agrieye.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/plumecast/styles/plumecast.css" />
 </head>
-<body class="ae">
-  <div id="cesiumContainer"></div>
-  <div class="ae-vignette" aria-hidden="true"></div>
-
-  <header id="ae-brand">
-    <span class="ae-logo" data-logo-gaze data-logo-src="/agrieye/logo.svg" aria-hidden="true"><img src="/agrieye/logo.svg" alt="" /></span>
-    <div class="ae-brand-text">
-      <h1>AGRI <span>EYE</span></h1>
-      <p class="ae-tagline">SPATIAL INTELLIGENCE FOR AGRICULTURE</p>
-      <p class="ae-system" id="ae-system" data-tone="busy"><span class="ae-dot"></span><span id="ae-system-text">INITIALIZING</span></p>
+<body class="pc" data-view="home">
+  <header class="pc-top">
+    <a class="pc-brand" href="/" aria-label="PlumeCast home"><img src="/plumecast/logo.svg" alt="" width="34" height="34" /><span>PlumeCast</span></a>
+    <div class="pc-crumb">
+      <button type="button" id="pc-back" class="pc-secondary" data-action="home" data-icon="back" hidden><span>All chimneys</span></button>
+      <span id="pc-title">Tamil Nadu</span>
     </div>
+    <form id="pc-search" role="search">
+      <label for="pc-search-input" class="pc-sr">Find a place in Tamil Nadu</label>
+      <input id="pc-search-input" type="search" placeholder="Find a place in Tamil Nadu" autocomplete="off" />
+      <button type="submit" aria-label="Search" data-icon="search"></button>
+    </form>
+    <button type="button" class="pc-secondary" data-action="how">How it works</button>
   </header>
 
-  <nav id="ae-context" aria-label="Geographic context">
-    <ol id="ae-crumbs"><li><button data-crumb="india">INDIA</button></li></ol>
-    <span id="ae-mode-chip" class="ae-mode-chip" data-mode="live" title="Live mode fetches the latest available open data. Each source shows its own freshness.">LIVE MODE</span>
-  </nav>
+  <main class="pc-main">
+    <div class="pc-side">
+      <nav id="pc-tabs" role="tablist" aria-label="Questions PlumeCast answers" hidden></nav>
+      <section id="pc-panel" role="tabpanel" aria-label="Results" tabindex="-1"></section>
+    </div>
 
-  <div id="ae-right">
-  <aside id="ae-status" aria-label="Data status">
-    <button id="ae-status-toggle" class="ae-status-head" aria-expanded="true" aria-controls="ae-status-body">
-      <span>DATA STATUS</span><span class="ae-kbd">D</span>
-    </button>
-    <div id="ae-status-body">
-      <ul id="ae-status-rows"></ul>
-      <div class="ae-status-actions">
-        <button class="ae-text-btn" data-action="open-sources">Sources &amp; method</button>
-        <button class="ae-text-btn" data-action="refresh" title="Re-request the focused state's data">Refresh</button>
-        <label class="ae-switch" title="Use the bundled, labelled archive snapshot instead of live requests">
-          <input type="checkbox" id="ae-demo-toggle" /><span>Demo dataset</span>
-        </label>
+    <div class="pc-stage">
+      <div class="pc-map-area">
+        <div id="pc-map"></div>
+        <canvas id="pc-wind" aria-hidden="true"></canvas>
+        <canvas id="pc-smoke" aria-hidden="true"></canvas>
+        <div id="pc-markers"></div>
+
+        <div class="pc-controls" role="group" aria-label="Map controls">
+          <div class="pc-segment">
+            <button type="button" data-action="basemap" data-id="map" aria-pressed="true">Map</button>
+            <button type="button" data-action="basemap" data-id="satellite" aria-pressed="false">Satellite</button>
+          </div>
+          <div class="pc-zoom">
+            <button type="button" data-action="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" data-action="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" data-action="tilt" aria-pressed="true" aria-label="Tilted 3D view" data-icon="tilt"><span>3D</span></button>
+          </div>
+          <div class="pc-toggles">
+            <label><input type="checkbox" id="pc-show-wind" checked /> Wind</label>
+            <label><input type="checkbox" id="pc-show-smoke" checked /> Smoke</label>
+          </div>
+          <button type="button" class="pc-secondary pc-recentre" data-action="show-chimney">Show chimney</button>
+        </div>
+
+        <aside id="pc-legend" aria-label="Colour key" hidden></aside>
+        <div id="pc-credits"></div>
       </div>
-      <p id="ae-status-alert" class="ae-status-alert" hidden></p>
+      <section id="pc-time" aria-label="Two-day forecast" hidden></section>
     </div>
-  </aside>
-  <aside id="ae-panel" aria-label="Region intelligence" hidden></aside>
-  </div>
+  </main>
 
-  <nav id="ae-layers" aria-label="Data layers">
-    <div class="ae-rail-title">DATA LAYERS</div>
-    <div id="ae-layer-buttons" role="radiogroup" aria-label="Thematic layer"></div>
-    <div id="ae-legend" aria-live="polite"></div>
-  </nav>
+  <dialog id="pc-how" aria-label="How PlumeCast works">
+    <button type="button" class="pc-secondary pc-dialog-close" data-action="close-how" aria-label="Close" data-icon="close"></button>
+    <div id="pc-how-body"></div>
+  </dialog>
+  <div id="pc-toast" role="status" aria-live="polite"></div>
+  <div id="pc-loading"><img src="/plumecast/logo.svg" alt="" width="64" height="64" /><p id="pc-loading-text" role="status">Opening the map…</p></div>
 
-  <section id="ae-sources" aria-label="Sources and method" hidden></section>
-
-  <div id="ae-command">
-    <div id="ae-answer" hidden aria-live="polite"></div>
-    <form id="ae-command-form" autocomplete="off">
-      <span class="ae-command-icon" aria-hidden="true"></span>
-      <input id="ae-command-input" type="text" placeholder="Search a place or ask: “Show agricultural water stress in Tamil Nadu”" aria-label="Search or ask AgriEye" aria-autocomplete="list" aria-controls="ae-suggest" />
-      <button type="button" id="ae-speak" class="ae-icon-btn" aria-pressed="false" title="Read answers aloud"></button>
-      <button type="button" id="ae-mic" class="ae-icon-btn" title="Voice command (browser speech recognition)"></button>
-      <button type="submit" id="ae-send" class="ae-icon-btn" title="Ask"></button>
-    </form>
-    <ul id="ae-suggest" role="listbox" hidden></ul>
-  </div>
-
-  <div id="ae-globe-controls" aria-label="Globe controls"></div>
-
-  <div id="ae-tooltip" role="tooltip" hidden></div>
-  <div id="ae-toast" role="status" aria-live="polite"></div>
-
-  <div id="loading-screen">
-    <div class="loader-content">
-      <img class="loader-logo" src="/agrieye/logo.svg" alt="" />
-      <h2>AGRI <span>EYE</span></h2>
-      <p class="loader-tagline">See the farm. Understand the risk. Act earlier.</p>
-      <p class="loader-status">Initializing globe…</p>
-    </div>
-  </div>
-
-  <script type="module" src="/src/agriculture/main.js"></script>
+  <script type="module" src="/src/plumecast/main.js"></script>
 </body>
 </html>

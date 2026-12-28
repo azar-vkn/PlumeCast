@@ -36,7 +36,7 @@ export function createBrowserViteConfig({
     },
     build: {
       chunkSizeWarningLimit: 1500,
-      // Multi-page builds (AgriEye at /, the original console at /gev.html).
+      // Multi-page builds (PlumeCast at /, AgriEye and the original console beside it).
       ...(pages ? { rollupOptions: { input: pages } } : {}),
     },
   };

@@ -1,3 +1,23 @@
+# PlumeCast
+
+**See where chimney smoke will land in Tamil Nadu over the next two days.**
+
+Enter a chimney's height, width, smoke temperature, speed and emissions. PlumeCast
+uses the hourly forecast to show where the smoke comes down, the best hours for
+smoky work, which schools and hospitals may need a warning, and whether the chimney
+is tall enough.
+
+```bash
+npm install
+npm run dev   # PlumeCast at http://localhost:4173/
+```
+
+No API keys needed. Method, data sources and limits: **[docs/PLUMECAST.md](docs/PLUMECAST.md)**.
+
+PlumeCast is built on AgriEye, which is still here at `/agrieye.html`.
+
+---
+
 # 🌾 AgriEye — Spatial Intelligence for Indian Agriculture
 
 **See the farm. Understand the risk. Act earlier.**
@@ -9,7 +29,7 @@ of India that you can question in plain language. Software only, no API keys.
 
 ```bash
 npm install
-npm run dev   # AgriEye at http://localhost:4173/ · original console at /gev.html
+npm run dev   # AgriEye at http://localhost:4173/agrieye.html · original console at /gev.html
 ```
 
 - Data: Open-Meteo (weather, model soil moisture, radiation, ET₀) · NASA

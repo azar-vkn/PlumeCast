@@ -18,9 +18,11 @@ export default defineConfig(({ mode }) => {
     cesiumToken: process.env.CESIUM_ION_TOKEN,
     host: process.env.HOST,
     port: process.env.PORT,
-    // AgriEye is the default page; the original console stays at /gev.html.
+    // PlumeCast is the default page; AgriEye stays at /agrieye.html and the
+    // original console at /gev.html.
     pages: {
-      agrieye: fileURLToPath(new URL('../../index.html', import.meta.url)),
+      plumecast: fileURLToPath(new URL('../../index.html', import.meta.url)),
+      agrieye: fileURLToPath(new URL('../../agrieye.html', import.meta.url)),
       gev: fileURLToPath(new URL('../../gev.html', import.meta.url)),
     },
   });
